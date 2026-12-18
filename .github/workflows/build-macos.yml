@@ -11,7 +11,7 @@ jobs:
         run: |
           xcodebuild \
             -project macOS/Letteracy.xcodeproj \
-            -target Letteracy \
+            -scheme Letteracy \
             -configuration Release \
             -sdk macosx \
             -derivedDataPath macOS/build \
