@@ -1,0 +1,27 @@
+name: Build APK
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.9' }
+      - name: Find latest GeckoView version
+        run: |
+          V=$(curl -fsSL https://maven.mozilla.org/maven2/org/mozilla/geckoview/geckoview-arm64-v8a/maven-metadata.xml | python3 -c "
+          import sys,re
+          x=sys.stdin.read()
+          m=re.search(r'<release>([^<]+)</release>',x) or re.search(r'<latest>([^<]+)</latest>',x)
+          print(m.group(1))")
+          echo "GeckoView $V"
+          echo "GECKO=$V" >> $GITHUB_ENV
+      - run: gradle :app:assembleDebug -PgeckoVersion=$GECKO --stacktrace
+      - uses: actions/upload-artifact@v4
+        with:
+          name: letteracy-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
