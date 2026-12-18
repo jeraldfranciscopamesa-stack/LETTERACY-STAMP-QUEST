@@ -1,0 +1,36 @@
+@font-face {
+  font-family: "Caveat";
+  font-style: normal;
+  font-weight: 600;
+  src: url("caveat-600.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Fredoka";
+  font-style: normal;
+  font-weight: 500;
+  src: url("fredoka-500.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Karla";
+  font-style: normal;
+  font-weight: 400;
+  src: url("karla-400.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Karla";
+  font-style: normal;
+  font-weight: 700;
+  src: url("karla-700.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Pacifico";
+  font-style: normal;
+  font-weight: 400;
+  src: url("pacifico.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Special Elite";
+  font-style: normal;
+  font-weight: 400;
+  src: url("special-elite.ttf") format("truetype");
+}

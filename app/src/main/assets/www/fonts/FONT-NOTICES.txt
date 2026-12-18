@@ -1,0 +1,22 @@
+Bundled fonts and licenses
+
+Caveat: Copyright 2014 The Caveat Project Authors
+https://github.com/googlefonts/caveat
+Licensed under the SIL Open Font License, Version 1.1 (OFL.txt).
+
+Fredoka: Copyright 2016 The Fredoka Project Authors
+https://github.com/hafontia/Fredoka-One
+Licensed under the SIL Open Font License, Version 1.1 (OFL.txt).
+
+Karla: Copyright 2019 The Karla Project Authors
+https://github.com/googlefonts/karla
+Licensed under the SIL Open Font License, Version 1.1 (OFL.txt).
+
+Pacifico: Copyright 2018 The Pacifico Project Authors
+https://github.com/googlefonts/Pacifico
+Licensed under the SIL Open Font License, Version 1.1 (OFL.txt).
+
+Special Elite: Copyright (c) 2010 by Brian J. Bonislawsky DBA Astigmatic
+(AOETI). All rights reserved.
+Licensed under the Apache License, Version 2.0
+(LICENSE-Apache-2.0.txt).
