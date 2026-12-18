@@ -5,10 +5,16 @@ game's web files and fonts inside the APK. It does not use Android System
 WebView. The engine is ARM64-only; the app supports Android 8.0 (API 26) and
 newer.
 
+The macOS desktop app source is in `macOS`. Every push also starts the
+`Build macOS app` GitHub Actions workflow. Download `LETTERACY-macOS` from the
+completed run's Artifacts section to get the unsigned macOS app ZIP. No Mac is
+needed to start or download the hosted build. For trusted distribution without
+Gatekeeper warnings, the app must be signed and notarized with an Apple
+Developer ID.
+
 Build an APK with GitHub Actions:
-1. Upload all files from this folder, including .github, to a GitHub repository.
-2. Open Actions and run "Build APK" (or push a commit to start it).
-3. Download the letteracy-apk artifact from the completed workflow and unzip it.
+1. Open Actions and run "Build APK" (or push a commit to start it).
+2. Download the letteracy-apk artifact from the completed workflow and unzip it.
    The debug APK is named app-debug.apk.
 
 Offline play, accounts, settings, and progress are stored on the device in
