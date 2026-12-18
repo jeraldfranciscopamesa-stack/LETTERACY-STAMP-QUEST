@@ -2,7 +2,7 @@ plugins { id 'com.android.application' }
 
 android {
     namespace 'com.letteracy.app'
-    compileSdk 35
+    compileSdk 37
     defaultConfig {
         applicationId 'com.letteracy.app'
         minSdk 26
