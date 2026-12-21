@@ -98,6 +98,89 @@ textarea{width:100%;padding:10px;border:2px solid var(--line);border-radius:12px
 .pst{display:flex;flex-direction:column;align-items:center;gap:4px;width:84px;text-align:center}.pst i{font-style:normal;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-size:1.5rem;border:3px dashed var(--line);color:var(--mut);background:var(--bg1)}.pst.on i{background:var(--c);color:#fff;border:3px solid #fff;box-shadow:0 0 0 3px var(--c),0 4px 0 rgba(0,0,0,.2);transform:rotate(-6deg);animation:pop .5s both}.pst small{font-size:.68rem;line-height:1.15;color:var(--mut);font-weight:700}.pst.seal i{width:64px;height:64px;font-size:1.9rem}.pst.seal.on i{background:linear-gradient(135deg,#f5b301,#f59e0b);box-shadow:0 0 0 3px #f5b301,0 4px 0 rgba(0,0,0,.2)}
 .sheet label{display:block;font:700 .72rem Karla,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#6a6590;margin:12px 0 0}.sheet textarea,.sheet input[type=text]{background:transparent;color:var(--pen);font-family:var(--hf);font-size:1rem;border:2px dashed #cfc8e8;border-radius:8px;margin:3px 0;padding:8px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style><style>
+:root{--bg1:#dff3ff;--bg2:#d8edaa;--card:#fff8e8;--ink:#573a27;--mut:#80674f;--line:#d7b584;--acc:#287ac1;--acc2:#f29a3d;--ok:#34885e;--red:#c64f45;--sc:#c64f45}
+body{background:linear-gradient(180deg,#dff3ff 0,#eaf6ff 34%,#d8edaa 100%) fixed}
+.air{height:8px;background:linear-gradient(90deg,#d95543 0 25%,#fff3d8 25% 50%,#e0ad62 50% 75%,#fff3d8 75%)}
+.card{border-color:#d7b584;box-shadow:0 5px 0 #c9a36e}
+.top{background:linear-gradient(135deg,#71452a,#a96d3c);border:3px solid #633b25;border-top:0;box-shadow:0 7px 0 #58361f;color:#fff4d8}
+.top .av{background:#ffedc8!important;color:#684126!important;box-shadow:0 3px 0 #8e5b34!important}
+.ib{background:rgba(255,239,205,.2);color:#fff4d8}
+.tabs{background:rgba(255,249,230,.95);border-color:#c9a36e}
+.tabs button.on{background:linear-gradient(135deg,#287ac1,#56a6c8);color:#fff}
+.opt{background:linear-gradient(180deg,#fff1cc,#f8d99a);border-color:#b17a43;color:#593820;box-shadow:0 4px 0 #a96d3c;border-radius:16px}
+.opt:active{box-shadow:0 1px 0 #a96d3c}
+.login-screen{max-width:560px;padding-top:20px}
+.brand-banner{display:flex;align-items:center;gap:14px;padding:12px 16px;margin:12px 0 18px;border:4px solid #5f381f;border-radius:20px;background:linear-gradient(115deg,#70452a,#a9693b);box-shadow:0 7px 0 #58351f;color:#fff2d6}
+.brand-mark{width:76px;height:76px;flex:none;overflow:hidden;border:4px solid #ffe6b4;border-radius:50%;background:#75b9ed;box-shadow:0 3px 0 #59381f}
+.brand-mark img{width:100%;height:100%;display:block;object-fit:cover;transform:scale(1.13)}
+.brand-title{font:700 clamp(1.25rem,5vw,2rem)/1.05 Fredoka,Karla,sans-serif;text-shadow:0 2px 0 #4e2d1b}
+.brand-subtitle{margin-top:5px;font-weight:700;letter-spacing:.08em;font-size:.73rem;color:#ffe8b7}
+.brand-banner button{margin-left:auto;flex:none;background:#ffe4a8;color:#633e22;border:2px solid #d3974f;box-shadow:0 3px 0 #6a4022}
+.home-screen{max-width:920px}
+.home-screen .brand-banner{margin-top:6px}
+.home-screen .top{background:linear-gradient(115deg,#71452a,#a96d3c)}
+.map-scene{position:relative;overflow:hidden;margin:12px 0 18px;padding:14px;border:4px solid #8e6038;border-radius:24px;background:linear-gradient(180deg,#8fd2fa 0 43%,#cbe996 43% 100%);box-shadow:0 7px 0 #8e6038}
+.map-scene:before{content:'';position:absolute;left:8%;right:8%;top:58%;height:46px;border-top:12px dotted #fff0c7;border-radius:50%;transform:rotate(-5deg);opacity:.95}
+.map-head{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;color:#593820;font-weight:800}
+.map-head strong{font:1.15rem Fredoka,Karla,sans-serif;background:#fff2cf;border:2px solid #b77c43;border-radius:18px;padding:5px 12px}
+.map-portals{position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;align-items:end}
+.map-portal{min-width:0;min-height:144px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;padding:8px 4px 10px;border:0;border-radius:50% 50% 18px 18px;background:radial-gradient(ellipse at 50% 78%,#86c959 0 46%,#6aa745 47% 54%,transparent 55%);box-shadow:none;color:#573a27;text-align:center}
+.map-portal:active{transform:translateY(2px);box-shadow:none}
+.map-portal:disabled{opacity:.68;filter:saturate(.6)}
+.portal-mailbox{font-size:2.6rem;line-height:1.1;filter:drop-shadow(0 3px 1px #70482a)}
+.portal-label{max-width:100%;padding:3px 7px;border:2px solid #a76e3d;border-radius:10px;background:#ffe7b0;font:700 .78rem/1.05 Fredoka,Karla,sans-serif;box-shadow:0 2px 0 #87552e}
+.portal-progress{font-size:.68rem;font-weight:700;color:#fff;text-shadow:0 1px 2px #38562b}
+.map-portal.final{background:radial-gradient(ellipse at 50% 78%,#9273a8 0 46%,#6b507c 47% 54%,transparent 55%)}
+.map-portal.final .portal-label{background:#ead6f5;border-color:#76548f}
+.home-screen h2{color:#68452c}
+.home-screen .passport{border-color:#b98752}
+.home-screen .hh{border:3px solid rgba(255,255,255,.55)}
+.home-screen .node{border:2px solid #e1bd87;background:#fff7e2;box-shadow:0 5px 0 #c9a36e}
+.home-screen .node.cur{background:linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 55%,#fff));color:#fff}
+.home-screen .node.lock{background:#f3ead6;border-style:dashed;box-shadow:none}
+.design-hero{display:grid;grid-template-columns:minmax(150px,.8fr) 1.2fr;align-items:center;gap:14px;padding:14px;border:3px solid #b98550;border-radius:22px;background:linear-gradient(135deg,#e1f4ff,#fff0cf);box-shadow:0 5px 0 #c9a36e}
+.design-hero h2{margin:.1em 0;color:#563821}
+.design-hero p{margin:.3em 0;color:#765a3e}
+.postman-portrait{--coat:#245da8;--cap:#16458a;--skin:#e6ad83;--bag:#795033;--hair:#34231f;position:relative;width:min(100%,300px);height:250px;overflow:hidden;margin:auto;border:5px solid #fff0cf;border-radius:24px;background:linear-gradient(#82cafa 0 61%,#a9d77d 61%);box-shadow:0 5px 0 #bd8953}
+.postman-portrait:before{content:'☁️';position:absolute;left:10px;top:14px;font-size:2rem}
+.postman-portrait:after{content:'📮';position:absolute;right:9px;bottom:13px;font-size:2.7rem;filter:drop-shadow(0 3px 1px #805130)}
+.postman-character{position:absolute;left:50%;bottom:-10px;width:160px;height:220px;transform:translateX(-50%)}
+.portrait-coat{position:absolute;z-index:2;bottom:0;left:50%;width:145px;height:116px;transform:translateX(-50%);border:4px solid #173b67;border-radius:54px 54px 18px 18px;background:var(--coat);box-shadow:inset 0 9px 0 #ffffff25}
+.portrait-coat:before{content:'';position:absolute;left:50%;top:0;width:36px;height:28px;transform:translateX(-50%);background:#fff0d6;clip-path:polygon(0 0,50% 40%,100% 0,76% 100%,24% 100%)}
+.portrait-coat:after{content:'●  ●';position:absolute;top:45px;left:54px;color:#ffd483;font-size:13px;letter-spacing:5px}
+.portrait-badge{position:absolute;top:24px;right:22px;width:26px;height:26px;display:grid;place-items:center;border:2px solid #f4d18c;border-radius:50%;background:#fff0ce;font:14px sans-serif}
+.portrait-neck{position:absolute;z-index:3;left:50%;bottom:88px;width:36px;height:38px;transform:translateX(-50%);background:var(--skin)}
+.portrait-face{position:absolute;z-index:4;left:50%;bottom:112px;width:84px;height:86px;transform:translateX(-50%);border:3px solid #8c563e;border-radius:46% 46% 48% 48%;background:var(--skin);box-shadow:inset 0 -7px 0 #9c573322}
+.portrait-hair{position:absolute;top:-7px;left:0;width:100%;height:33px;border-radius:50% 50% 24% 24%;background:var(--hair);clip-path:polygon(0 55%,12% 9%,28% 27%,43% 0,60% 19%,78% 2%,100% 39%,96% 100%,10% 100%)}
+.portrait-eyes{position:absolute;top:39px;left:22px;color:#39241e;font:16px serif;letter-spacing:13px}
+.portrait-smile{position:absolute;left:34px;top:58px;width:18px;height:9px;border-bottom:3px solid #9a4037;border-radius:0 0 18px 18px}
+.portrait-hat{position:absolute;z-index:5;left:50%;bottom:181px;width:106px;height:33px;transform:translateX(-50%);border:3px solid #173b67;border-radius:56px 56px 13px 13px;background:var(--cap)}
+.portrait-hat:after{content:'';position:absolute;left:-9px;right:-10px;bottom:-6px;height:10px;border:2px solid #173b67;border-radius:50%;background:#203c60}
+.portrait-hat.beret{width:94px;height:27px;border-radius:70% 70% 25% 25%;transform:translateX(-48%) rotate(-8deg)}
+.portrait-hat.beret:before{content:'';position:absolute;left:53%;top:-9px;width:13px;height:12px;border-radius:50%;background:var(--cap)}
+.portrait-hat.none{display:none}
+.portrait-hat-badge{position:absolute;z-index:2;left:50%;top:4px;transform:translateX(-50%);color:#ffe7ae;font-size:13px}
+.portrait-bag{position:absolute;z-index:3;left:4px;bottom:38px;width:47px;height:58px;display:grid;place-items:center;border:3px solid #543a2d;border-radius:10px 10px 14px 14px;background:var(--bag);font-size:1.4rem;transform:rotate(-9deg)}
+.coat-berry{--coat:#bb4554}.coat-forest{--coat:#387552}.coat-sunshine{--coat:#d8932d}.coat-sky{--coat:#38a1bb}
+.cap-berry{--cap:#9f3044}.cap-forest{--cap:#285b42}.cap-sunshine{--cap:#bd7620}.cap-sky{--cap:#23788e}
+.skin-light{--skin:#f2c5a0}.skin-deep{--skin:#89543a}
+.hair-chestnut{--hair:#704228}.hair-golden{--hair:#c79232}.hair-midnight{--hair:#211b24}
+.bag-canvas{--bag:#b54249}.bag-moss{--bag:#54744a}
+.design-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
+.design-group{padding:12px;border:2px solid #dfc394;border-radius:17px;background:#fff9e9}
+.design-group h3{margin:0 0 9px;font:700 1rem Fredoka,Karla,sans-serif;color:#654127}
+.design-choices{display:flex;flex-wrap:wrap;gap:7px}
+.design-choice{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:58px;min-height:62px;padding:6px;border:2px solid #e2c99e;border-radius:13px;background:#fffdf6;box-shadow:0 2px 0 #d1b487;color:#654127}
+.design-choice.selected{border-color:#287ac1;box-shadow:0 0 0 3px #287ac133,0 3px 0 #287ac1}
+.design-choice .swatch{width:25px;height:25px;border:2px solid #765130;border-radius:50%}
+.design-choice small{font-size:.72rem;font-weight:700}
+.design-name{margin:12px 0;padding:13px;border:2px solid #dfc394;border-radius:17px;background:#fff9e9}
+.design-name label{font-weight:700;color:#654127}
+.design-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0}
+.design-screen .top{margin-bottom:18px}
+@media(max-width:560px){.brand-banner{gap:10px;padding:10px}.brand-mark{width:62px;height:62px}.brand-subtitle{font-size:.62rem}.map-scene{padding:10px}.map-portals{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 4px}.map-scene:before{display:none}.map-portal{min-height:122px}.design-hero{grid-template-columns:1fr;text-align:center}.design-hero .postman-portrait{height:225px}.design-groups{grid-template-columns:1fr}}
+.login-screen>h1{display:none}.login-screen input[type=password]{width:100%;padding:10px;border:2px solid var(--line);border-radius:12px;background:var(--card);margin:6px 0}.hair-dark{--hair:#34231f}
 </style></head><body><div id="app"></div>
 <script>
 const LV=[
@@ -166,7 +249,7 @@ mk('pe_blue','Pens','Blue pen',0,'#1f3fbf'),mk('pe_red','Pens','Red pen',10,'#d0
 mk('pa_pl','Papers','Plain paper',0,''),mk('pa_li','Papers','Lined paper',12,'lined'),mk('pa_gr','Papers','Grid paper',12,'grid'),mk('pa_pa','Papers','Parchment',15,'parch'),
 mk('mu_a','Music','Lo-fi Mail',0),mk('mu_b','Music','Arcade Rush',25),mk('mu_c','Music','Chill Keys',25)];
 const SL={Themes:'th',Fonts:'fo',Avatars:'av',Pens:'pe',Papers:'pa',Music:'mu'},DEF={th:'th_pop',fo:'fo_el',av:'av_cat',pe:'pe_blue',pa:'pa_pl',mu:'mu_a'};
-const TR={mu_a:{n:[262,330,392,523,392,330,294,392],ms:320,ty:'triangle',g:.05},mu_b:{n:[392,523,659,523,784,659,523,659],ms:200,ty:'square',g:.025},mu_c:{n:[220,262,330,262,294,262,247,262],ms:520,ty:'sine',g:.07}};
+const TR={mu_a:{n:[262,330,392,523,392,330,294,392],ms:320,ty:'triangle',g:.14},mu_b:{n:[392,523,659,523,784,659,523,659],ms:200,ty:'square',g:.09},mu_c:{n:[220,262,330,262,294,262,247,262],ms:520,ty:'sine',g:.17}};
 const TM=[30,30,30,25,25,25,20,20,20],HB=[3,4,5,6,7,8,9,10,12],sr=p=>p>=100?3:p>=80?2:p>=60?1:0,stars=p=>'★'.repeat(sr(p))+'☆'.repeat(3-sr(p));
 function timer(box,sec,onEnd){clearInterval(TMR);const bar=h('div',{class:'tmr'},h('i',{})),lb=h('span',{class:'mut'},sec+'s'),t0=Date.now(),bi=bar.firstChild;box.prepend(h('div',{class:'row',style:'justify-content:space-between'},h('b',{},'⏱️ Time'),lb),bar);
  TMR=setInterval(()=>{const left=Math.max(0,sec-(Date.now()-t0)/1000);bi.style.width=left/sec*100+'%';lb.textContent=Math.ceil(left)+'s';bar.classList.toggle('low',left<=5);if(left<=0){clearInterval(TMR);onEnd()}},100);
@@ -179,7 +262,7 @@ const TERMS=['I will play fairly: no sharing answers during a quest and no using
 const PARTS=['heading','inside address','salutation','body','complimentary close','signature'];
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const h=(t,a={},...c)=>{const e=document.createElement(t);for(const k in a){if(a[k]==null||a[k]===false)continue;if(k==='on')for(const v in a.on)e.addEventListener(v,a.on[v]);else e.setAttribute(k,a[k])}c.flat().forEach(x=>{if(x!=null&&x!==false)e.append(x.nodeType?x:document.createTextNode(x))});return e};
-let ML=[],TL=[],OP=new Set(),TD=0,TMR=null,AIM=null,CH=[],CQ=null,H=null,smp=null,R=null,pend=null,BR=null,EL=0,CFG={},CUR=null,LR='student',hist=[],bk=false,S,db,room,user,uid,peers=[],rows=[],view='login',unsub,Q,st,mu=true,mOn=false,ac,sp=0,mt;
+let ML=[],TL=[],OP=new Set(),TD=0,TMR=null,AIM=null,CH=[],CQ=null,H=null,smp=null,R=null,pend=null,BR=null,EL=0,CFG={},CUR=null,LR='student',hist=[],bk=false,S,db,room,user,uid,peers=[],rows=[],view='login',unsub,Q,st,mu=true,mOn=false,ac,limiter,sp=0,mt;
 const app=document.getElementById('app');
 let MEM=null;const U=()=>{if(!MEM){try{MEM=JSON.parse(localStorage.getItem('ltr_u'))||{}}catch{MEM={}}}return MEM};const setU=u=>{MEM=u;try{localStorage.setItem('ltr_u',JSON.stringify(u))}catch{}};
 const hash=async t=>{try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('ltr:'+t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch{return btoa(unescape(encodeURIComponent('ltr:'+t)))}};
@@ -193,16 +276,16 @@ function save(){try{const u=U();if(CUR&&u[CUR]){u[CUR].S=S;setU(u)}}catch{}
  if(db&&uid&&S.role==='student'){clearTimeout(st);st=setTimeout(()=>db.doc('players/'+uid).set({name:S.name,rn:S.real||'',a:getV('av'),xp:S.xp,coins:S.coins,best:S.best,fin:!!S.fin,t:Date.now()}).catch(()=>{}),400)}}
 function toast(m){const e=h('div',{class:'toast'},m);document.body.append(e);setTimeout(()=>e.remove(),3300)}
 function fl(m){const e=h('div',{class:'fl'},m);document.body.append(e);setTimeout(()=>e.remove(),1000)}
-function getAC(){try{if(!ac){const C=window.AudioContext||window.webkitAudioContext;ac=new C();ac.onstatechange=autoMusic}if(ac.state!=='running')ac.resume()}catch{}return ac}
-function unlockAudio(){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch{}const a=getAC();if(!a)return;try{a.resume().then(autoMusic).catch(()=>{})}catch{}try{const b=a.createBuffer(1,1,22050),s=a.createBufferSource();s.buffer=b;s.connect(a.destination);s.start(0)}catch{}}
-['touchstart','touchend','pointerdown','click','keydown'].forEach(ev=>document.addEventListener(ev,unlockAudio,{passive:true}));
+function getAC(){try{if(!ac){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;ac=new C();limiter=ac.createDynamicsCompressor();limiter.threshold.value=-12;limiter.knee.value=8;limiter.ratio.value=4;limiter.attack.value=.003;limiter.release.value=.15;limiter.connect(ac.destination);ac.onstatechange=autoMusic}}catch{return null}return ac}
+function unlockAudio(){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch{}const a=getAC();if(!a)return;try{const p=a.resume();if(p&&p.then)p.then(autoMusic).catch(()=>{})}catch{}try{const b=a.createBuffer(1,1,22050),s=a.createBufferSource();s.buffer=b;s.connect(a.destination);s.start(0)}catch{}}
+['touchstart','pointerdown','keydown'].forEach(ev=>document.addEventListener(ev,unlockAudio,{passive:true,capture:true}));
 try{if(localStorage.getItem('ltr_mute')==='1')mu=false}catch{}
-function autoMusic(){if(!mu||mOn||document.hidden)return;if(ac&&ac.state==='running'){mOn=true;clearTimeout(mt);tick()}}
-document.addEventListener('visibilitychange',()=>{if(document.hidden){clearTimeout(mt);mOn=false}else{if(ac&&ac.state!=='running')try{ac.resume()}catch{}autoMusic()}});
+function autoMusic(){if(!mu||mOn||document.hidden||!ac||ac.state!=='running')return;mOn=true;clearTimeout(mt);tick()}
+document.addEventListener('visibilitychange',()=>{if(document.hidden){clearTimeout(mt);mOn=false}else{if(ac&&ac.state!=='running')try{ac.resume().then(autoMusic).catch(()=>{})}catch{}autoMusic()}});
 setTimeout(()=>{getAC();autoMusic()},0);
-function tone(f,d,ty,g){if(!ac)getAC();if(!ac)return;if(ac.state!=='running')try{ac.resume()}catch{}const o=ac.createOscillator(),v=ac.createGain();o.type=ty;o.frequency.value=f;v.gain.setValueAtTime(g,ac.currentTime);v.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.connect(v).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}
-function tick(){if(!mu)return;const t=TR[(S&&S.eq.mu)||'mu_a'];tone(t.n[sp%8],t.ms/1000*1.2,t.ty,t.g);if(sp%4===0)tone(sp%8<4?131:117,.7,'sine',.06);sp++;mt=setTimeout(tick,t.ms)}
-function music(e){try{getAC()}catch{}mu=!mu;mOn=mu;clearTimeout(mt);if(mu)tick();try{localStorage.setItem('ltr_mute',mu?'0':'1')}catch{}e.currentTarget.textContent=mu?'🔊':'🔈'}
+function tone(f,d,ty,g){if(!ac)getAC();if(!ac||ac.state!=='running')return;const o=ac.createOscillator(),v=ac.createGain();o.type=ty;o.frequency.value=f;v.gain.setValueAtTime(g,ac.currentTime);v.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.connect(v).connect(limiter||ac.destination);o.start();o.stop(ac.currentTime+d)}
+function tick(){if(!mu||!mOn||!ac||ac.state!=='running')return;const t=TR[(S&&S.eq.mu)||'mu_a'];tone(t.n[sp%8],t.ms/1000*1.2,t.ty,t.g*2.5);if(sp%4===0)tone(sp%8<4?131:117,.7,'sine',.3);sp++;mt=setTimeout(tick,t.ms)}
+function music(e){unlockAudio();mu=!mu;clearTimeout(mt);mOn=false;if(mu){const a=getAC();try{const p=a&&a.resume();if(p&&p.then)p.then(autoMusic).catch(()=>toast('Could not start music. Tap the speaker to try again.'));else autoMusic()}catch{toast('Could not start music. Tap the speaker to try again.')}}try{localStorage.setItem('ltr_mute',mu?'0':'1')}catch{}e.currentTarget.textContent=mu?'🔊':'🔈'}
 const ok=()=>{tone(660,.15,'square',.04);setTimeout(()=>tone(880,.2,'square',.04),110)},bad=()=>tone(150,.3,'sawtooth',.05);
 function back(){const v=hist.pop();bk=true;go(v||(S.role==='teacher'?'teacher':'hub'))}
 function go(v){clearInterval(TMR);if(S&&!S.ok&&['hub','shop','board','teacher','race','bonus','edit','seat','mail','coach','inbox'].includes(v))v='how';if(v==='bonus'&&view!=='bonus')BR=null;if(v==='seat')H=null;if(!bk&&view!==v&&['hub','shop','board','teacher','race','bonus','edit','seat','mail','coach','inbox'].includes(view)){hist.push(view);hist=hist.slice(-8)}bk=false;view=v;if(S)pres();if(S&&S.role==='teacher'&&db&&CUR&&!TD){TD=1;try{db.doc('teachers/'+CUR.replace(/[^a-z0-9._-]/g,'_')).set({addr:CUR,name:S.real||S.name}).catch(()=>{})}catch{}}
@@ -495,4 +578,121 @@ draw();
 if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 let IP=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();IP=e;if(document.getElementById('inst'))return;const b=h('button',{id:'inst',class:'p',style:'position:fixed;right:12px;bottom:calc(92px + env(safe-area-inset-bottom,0px));z-index:6'},'📲 Install app');b.addEventListener('click',async()=>{IP.prompt();try{await IP.userChoice}catch{}IP=null;b.remove()});document.body.append(b)});
 addEventListener('appinstalled',()=>{const b=document.getElementById('inst');b&&b.remove();toast('Installed! Open LETTERACY from your home screen.')});
+</script><script>
+const LETTERACY_POSTMAN_DEFAULTS={name:'',coat:'navy',cap:'navy',skin:'warm',bag:'leather',hair:'dark',hat:'cap',badge:'✉️'};
+const LETTERACY_POSTMAN_OPTIONS={
+ coat:[['navy','Post Office Blue','#245da8'],['berry','Berry Red','#bb4554'],['forest','Forest Green','#387552'],['sunshine','Sunshine Gold','#d8932d'],['sky','River Teal','#38a1bb']],
+ cap:[['navy','Classic Blue','#16458a'],['berry','Berry Red','#9f3044'],['forest','Forest Green','#285b42'],['sunshine','Sunshine Gold','#bd7620'],['sky','River Teal','#23788e']],
+ skin:[['warm','Warm','#e6ad83'],['light','Light','#f2c5a0'],['deep','Deep','#89543a']],
+ bag:[['leather','Leather Satchel','👜'],['canvas','Canvas Mailbag','📨'],['moss','Trail Pack','🎒']],
+ hair:[['dark','Midnight','#211b24'],['chestnut','Chestnut','#704228'],['golden','Golden','#c79232']],
+ hat:[['cap','Post Cap','🧢'],['beret','Beret','🎨'],['none','No Hat','🙂']],
+ badge:[['✉️','Envelope'],['⭐','Star'],['🌼','Flower'],['🐾','Paw']]
+};
+function letteracyPostmanAvatar(){
+ const p=S.postman,cls=['postman-portrait','coat-'+p.coat,'cap-'+p.cap,'skin-'+p.skin,'bag-'+p.bag,'hair-'+p.hair,'hat-'+p.hat].join(' ');
+ const bagIcon=p.bag==='canvas'?'📨':p.bag==='moss'?'🎒':'👜';
+ return h('div',{class:cls,role:'img','aria-label':'Your custom postman, '+(p.name||S.name)},
+  h('div',{class:'postman-character'},
+h('div',{class:'portrait-bag'},bagIcon),
+h('div',{class:'portrait-coat'},h('i',{class:'portrait-badge'},p.badge)),
+h('div',{class:'portrait-neck'}),
+h('div',{class:'portrait-face'},h('i',{class:'portrait-hair'}),h('i',{class:'portrait-eyes'},'• •'),h('i',{class:'portrait-smile'})),
+p.hat==='none'?null:h('div',{class:'portrait-hat '+(p.hat==='beret'?'beret':'')},h('i',{class:'portrait-hat-badge'},'✉'))))
+}
+function letteracyBrandBanner(withAction){
+ return h('div',{class:'brand-banner'},
+  h('div',{class:'brand-mark'},h('img',{src:'postman-mascot.jpg',alt:'LETTERACY postman mascot'})),
+  h('div',{},h('div',{class:'brand-title'},'LETTERACY'),h('div',{class:'brand-subtitle'},'STAMP QUEST · THE POSTMASTER ADVENTURE')),
+  withAction?h('button',{on:{click:()=>go('design')}},'✏️ Design postman'):null)
+}
+function letteracyWorldMap(){
+ const portals=WORLDS.map((world,index)=>{
+  const completed=world.s.filter(i=>S.done.includes(i)).length;
+  const unlocked=index===0||S.done.includes(world.s[0]-1);
+  const next=world.s.find(i=>!S.done.includes(i)&&(i===0||S.done.includes(i-1)));
+  const target=next==null?world.s[2]:next;
+  return h('button',{class:'map-portal',disabled:unlocked?null:'disabled','aria-label':world.n+' world, '+completed+' of 3 stamps',on:{click:()=>{if(unlocked)play(target)}}},
+h('span',{class:'portal-mailbox'},unlocked?['📮','📬','📫'][index]:'🔒'),
+h('span',{class:'portal-label'},['1st','2nd','3rd'][index]+' World'),
+h('small',{class:'portal-progress'},completed+'/3 stamps'))
+ });
+ const all=S.done.length>=9;
+ portals.push(h('button',{class:'map-portal final',disabled:all?null:'disabled','aria-label':'Final boss quest',on:{click:()=>all?play(9):toast('Collect all 9 stamps to unlock the Final Boss Quest.')}},h('span',{class:'portal-mailbox'},all?'👑':'🔒'),h('span',{class:'portal-label'},'Final Boss'),h('small',{class:'portal-progress'},all?'Master Postmaster Seal':'Collect 9 stamps')));
+ return h('section',{class:'map-scene','aria-label':'World quest map'},
+  h('div',{class:'map-head'},h('span',{},'🌤️'),h('strong',{},'THE MAIL TRAIL'),h('span',{},S.done.length+'/9 stamps')),
+  h('div',{class:'map-portals'},...portals))
+}
+function letteracyChoiceGroup(key,title,choices){
+ return h('section',{class:'design-group'},h('h3',{},title),h('div',{class:'design-choices'},...choices.map(option=>{
+  const value=option[0],label=option[1],sample=option[2],selected=S.postman[key]===value;
+  const visual=key==='badge'?h('span',{style:'font-size:1.35rem'},value):key==='hat'||key==='bag'?h('span',{style:'font-size:1.35rem'},sample):h('span',{class:'swatch',style:'background:'+sample});
+  return h('button',{class:'design-choice'+(selected?' selected':''),type:'button','aria-pressed':selected?'true':'false','aria-label':label,on:{click:()=>{
+const y=window.pageYOffset||0;S.postman[key]=value;save();draw();window.scrollTo(0,y)
+  }}},visual,h('small',{},label))
+ })))
+}
+const letteracyFixState=fixS;
+fixS=function(state){
+ state=letteracyFixState(state);
+ state.postman=Object.assign({},LETTERACY_POSTMAN_DEFAULTS,state.postman||{});
+ Object.keys(LETTERACY_POSTMAN_OPTIONS).forEach(key=>{
+  if(!LETTERACY_POSTMAN_OPTIONS[key].some(option=>option[0]===state.postman[key]))state.postman[key]=LETTERACY_POSTMAN_DEFAULTS[key]
+ });
+ state.postman.name=String(state.postman.name||'').slice(0,18);
+ return state
+};
+const letteracyLogin=V.login;
+V.login=function(w){
+ letteracyLogin(w);w.classList.add('login-screen');w.insertBefore(letteracyBrandBanner(false),w.firstChild)
+};
+const letteracyHub=V.hub;
+V.hub=function(w){
+ letteracyHub(w);w.classList.add('home-screen');
+ let questTitle=[...w.children].find(child=>child.tagName==='H2'&&child.textContent==='Quest map');
+ w.insertBefore(letteracyBrandBanner(true),questTitle||null);
+ questTitle=[...w.children].find(child=>child.tagName==='H2'&&child.textContent==='Quest map');
+ w.insertBefore(letteracyWorldMap(),questTitle||null)
+};
+V.design=function(w){
+ hdr(w);w.classList.add('design-screen');
+ const p=S.postman,name=h('input',{type:'text',maxlength:'18',value:p.name||S.name,placeholder:'Give your postman a name'});
+ name.addEventListener('input',()=>{
+  p.name=name.value.slice(0,18);save();
+  const live=document.getElementById('postman-live-name');if(live)live.textContent=p.name||S.name
+ });
+ w.append(h('div',{class:'design-hero'},letteracyPostmanAvatar(),
+  h('div',{},h('span',{class:'chip'},'📮 POSTMASTER STUDIO'),h('h2',{},'Design your postman'),h('p',{},'Pick a uniform, cap, face, bag and badge. Your custom courier is saved on this device.'),h('b',{id:'postman-live-name'},p.name||S.name))),
+  h('div',{class:'design-name'},h('label',{for:'postman-name'},'Postman name'),name));
+ name.id='postman-name';
+ const groups=h('div',{class:'design-groups'},
+  letteracyChoiceGroup('coat','Uniform color',LETTERACY_POSTMAN_OPTIONS.coat),
+  letteracyChoiceGroup('hat','Hat style',LETTERACY_POSTMAN_OPTIONS.hat),
+  letteracyChoiceGroup('cap','Cap color',LETTERACY_POSTMAN_OPTIONS.cap),
+  letteracyChoiceGroup('skin','Skin tone',LETTERACY_POSTMAN_OPTIONS.skin),
+  letteracyChoiceGroup('hair','Hair color',LETTERACY_POSTMAN_OPTIONS.hair),
+  letteracyChoiceGroup('bag','Mailbag',LETTERACY_POSTMAN_OPTIONS.bag),
+  letteracyChoiceGroup('badge','Uniform badge',LETTERACY_POSTMAN_OPTIONS.badge));
+ w.append(groups,h('div',{class:'design-actions'},
+  h('button',{class:'p',on:{click:()=>{save();toast('Postman design saved on this device.')}}},'💾 Save my postman'),
+  h('button',{on:{click:()=>{S.postman=Object.assign({},LETTERACY_POSTMAN_DEFAULTS,{name:(S.name||'').slice(0,18)});save();draw()} }},'↺ Reset outfit'),
+  h('button',{on:{click:()=>go(S.role==='teacher'?'teacher':'hub')}},'🗺️ Back to quests')))
+};
+TABS.push(['design','🧑‍✈️','Postman']);
+const letteracyHeader=hdr;
+hdr=function(w){
+ letteracyHeader(w);
+ const oldAvatar=w.querySelector('.top .av');
+ if(oldAvatar){
+  const avatar=h('button',{class:'av',type:'button',title:'Design your postman','aria-label':'Design your postman',on:{click:()=>go('design')}},S.postman.badge||'📮');
+  oldAvatar.replaceWith(avatar)
+ }
+};
+const letteracyDraw=draw;
+draw=function(){
+ letteracyDraw();
+ if(S&&S.ok&&view==='design')app.append(tabs())
+};
+if(S){S=fixS(S);save()}
+if(view==='login'||view==='hub')draw();
 </script></body></html>

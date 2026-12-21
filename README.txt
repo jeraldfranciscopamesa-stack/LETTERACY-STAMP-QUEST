@@ -22,3 +22,6 @@ GeckoView's app-private browser profile. They persist across app restarts, but
 are removed if Android clears the app's data or the app is uninstalled. They
 are not written back into the installed APK. Class sharing/email and configured
 AI services need an internet connection; the local game and coach do not.
+
+The postman designer and its outfits work offline. Uniform, hat, face, bag,
+badge, and postman name choices are saved with the player's local progress.
