@@ -26,7 +26,7 @@ AI services need an internet connection; the local game and coach do not.
 The postman designer and its outfits work offline. Uniform, hat, face, bag,
 badge, and postman name choices are saved with the player's local progress.
 
-The quest hub includes an illustrated world map with a winding road, scenery,
-world mailboxes, and the Final Boss castle. The postman advances to the next
-road checkpoint when a new stamp is earned. Stamp stops unlock in order, and
-the Final Boss opens after all nine stamps are collected.
+The quest hub includes a tall, scrollable anime-inspired world map with shaded
+terrain, a winding road, world mailboxes, and the Final Boss castle. The
+postman advances to the next checkpoint when a new stamp is earned. Stops
+unlock in order, and the Final Boss opens after all nine stamps are collected.
