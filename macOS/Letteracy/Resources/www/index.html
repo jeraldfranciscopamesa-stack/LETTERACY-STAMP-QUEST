@@ -120,19 +120,18 @@ body{background:linear-gradient(180deg,#dff3ff 0,#eaf6ff 34%,#d8edaa 100%) fixed
 .home-screen{max-width:920px}
 .home-screen .brand-banner{margin-top:6px}
 .home-screen .top{background:linear-gradient(115deg,#71452a,#a96d3c)}
-.map-scene{position:relative;overflow:hidden;margin:12px 0 18px;padding:14px;border:4px solid #8e6038;border-radius:24px;background:linear-gradient(180deg,#8fd2fa 0 43%,#cbe996 43% 100%);box-shadow:0 7px 0 #8e6038}
-.map-scene:before{content:'';position:absolute;left:8%;right:8%;top:58%;height:46px;border-top:12px dotted #fff0c7;border-radius:50%;transform:rotate(-5deg);opacity:.95}
-.map-head{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;color:#593820;font-weight:800}
-.map-head strong{font:1.15rem Fredoka,Karla,sans-serif;background:#fff2cf;border:2px solid #b77c43;border-radius:18px;padding:5px 12px}
-.map-portals{position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;align-items:end}
-.map-portal{min-width:0;min-height:144px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;padding:8px 4px 10px;border:0;border-radius:50% 50% 18px 18px;background:radial-gradient(ellipse at 50% 78%,#86c959 0 46%,#6aa745 47% 54%,transparent 55%);box-shadow:none;color:#573a27;text-align:center}
-.map-portal:active{transform:translateY(2px);box-shadow:none}
-.map-portal:disabled{opacity:.68;filter:saturate(.6)}
-.portal-mailbox{font-size:2.6rem;line-height:1.1;filter:drop-shadow(0 3px 1px #70482a)}
-.portal-label{max-width:100%;padding:3px 7px;border:2px solid #a76e3d;border-radius:10px;background:#ffe7b0;font:700 .78rem/1.05 Fredoka,Karla,sans-serif;box-shadow:0 2px 0 #87552e}
-.portal-progress{font-size:.68rem;font-weight:700;color:#fff;text-shadow:0 1px 2px #38562b}
-.map-portal.final{background:radial-gradient(ellipse at 50% 78%,#9273a8 0 46%,#6b507c 47% 54%,transparent 55%)}
-.map-portal.final .portal-label{background:#ead6f5;border-color:#76548f}
+.map-scene{position:relative;overflow:hidden;margin:12px 0 18px;padding:0;border:4px solid #79502f;border-radius:24px;background:#9bd66d;box-shadow:0 7px 0 #694326}
+.map-head{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0;padding:10px 14px;background:linear-gradient(110deg,#71452a,#a9693b);color:#fff1d2;font-weight:800}
+.map-head strong{font:1.15rem Fredoka,Karla,sans-serif;background:#fff0c8;border:2px solid #684126;border-radius:12px;padding:5px 14px;color:#573820;text-shadow:0 1px #fff}
+.map-svg{display:block;width:100%;height:auto;aspect-ratio:900/650;background:#9bd66d;touch-action:manipulation}
+.map-mailbox{cursor:pointer;transition:filter .2s,opacity .2s}.map-mailbox:not(.locked):hover{filter:brightness(1.08);transform:translateY(-3px)}
+.map-mailbox.locked{opacity:.72}.map-boss{cursor:pointer}.map-boss.locked{opacity:.8}
+.map-stop{cursor:pointer;outline:none}.map-stop circle{transition:r .18s,filter .18s}.map-stop.done circle{fill:#f4b334;stroke:#8b552e}.map-stop.next circle{fill:#fff0c7;stroke:#e45139;stroke-width:6;animation:stopGlow 1s ease-in-out infinite alternate}.map-stop.locked{opacity:.7}.map-stop:hover circle,.map-stop:focus circle{filter:brightness(1.1);stroke-width:6}
+.map-stop text{font:bold 17px Fredoka,Karla,sans-serif;fill:#593820;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.map-postman{pointer-events:none;filter:drop-shadow(0 3px 2px #365b3555)}
+.map-summary{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 13px;background:#fff0cf;border-top:2px solid #b7834b;color:#65442a;font-weight:700}
+.map-summary small{color:#7d6044;text-align:right}
+@keyframes stopGlow{to{filter:drop-shadow(0 0 8px #fff6a6);transform:scale(1.08)}}
 .home-screen h2{color:#68452c}
 .home-screen .passport{border-color:#b98752}
 .home-screen .hh{border:3px solid rgba(255,255,255,.55)}
@@ -179,7 +178,7 @@ body{background:linear-gradient(180deg,#dff3ff 0,#eaf6ff 34%,#d8edaa 100%) fixed
 .design-name label{font-weight:700;color:#654127}
 .design-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0}
 .design-screen .top{margin-bottom:18px}
-@media(max-width:560px){.brand-banner{gap:10px;padding:10px}.brand-mark{width:62px;height:62px}.brand-subtitle{font-size:.62rem}.map-scene{padding:10px}.map-portals{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 4px}.map-scene:before{display:none}.map-portal{min-height:122px}.design-hero{grid-template-columns:1fr;text-align:center}.design-hero .postman-portrait{height:225px}.design-groups{grid-template-columns:1fr}}
+@media(max-width:560px){.brand-banner{gap:10px;padding:10px}.brand-mark{width:62px;height:62px}.brand-subtitle{font-size:.62rem}.map-scene{border-width:3px;border-radius:18px}.map-head{padding:8px;font-size:.82rem}.map-head strong{font-size:.95rem;padding:4px 8px}.map-summary{align-items:flex-start;flex-direction:column}.map-summary small{text-align:left}.design-hero{grid-template-columns:1fr;text-align:center}.design-hero .postman-portrait{height:225px}.design-groups{grid-template-columns:1fr}}
 .login-screen>h1{display:none}.login-screen input[type=password]{width:100%;padding:10px;border:2px solid var(--line);border-radius:12px;background:var(--card);margin:6px 0}.hair-dark{--hair:#34231f}
 </style></head><body><div id="app"></div>
 <script>
@@ -606,22 +605,138 @@ function letteracyBrandBanner(withAction){
   h('div',{},h('div',{class:'brand-title'},'LETTERACY'),h('div',{class:'brand-subtitle'},'STAMP QUEST · THE POSTMASTER ADVENTURE')),
   withAction?h('button',{on:{click:()=>go('design')}},'✏️ Design postman'):null)
 }
+const LETTERACY_SVG_NS='http://www.w3.org/2000/svg';
+const LETTERACY_MAP_STOPS=[[190,315],[270,342],[350,345],[432,307],[520,280],[612,302],[586,380],[505,428],[402,472],[758,526]];
+function letteracySvg(tag,attrs,...children){
+ const node=document.createElementNS(LETTERACY_SVG_NS,tag);
+ Object.keys(attrs||{}).forEach(key=>node.setAttribute(key,String(attrs[key])));
+ children.flat().forEach(child=>{if(child==null)return;node.append(child&&child.nodeType?child:document.createTextNode(String(child)))});
+ return node
+}
+function letteracyMapTree(x,y,scale){
+ return letteracySvg('g',{transform:'translate('+x+' '+y+') scale('+(scale||1)+')'},
+  letteracySvg('path',{d:'M-8 2 L-5 -43 L7 -43 L9 4 Z',fill:'#83552f',stroke:'#674321','stroke-width':3}),
+  letteracySvg('circle',{cx:0,cy:-57,r:29,fill:'#2f7542',stroke:'#255e37','stroke-width':3}),
+  letteracySvg('circle',{cx:-19,cy:-43,r:20,fill:'#438f4d',stroke:'#2d7040','stroke-width':3}),
+  letteracySvg('circle',{cx:18,cy:-43,r:21,fill:'#4a984c',stroke:'#2d7040','stroke-width':3}),
+  letteracySvg('circle',{cx:-8,cy:-72,r:17,fill:'#64aa51'}),
+  letteracySvg('circle',{cx:8,cy:-63,r:13,fill:'#76b957'}))
+}
+function letteracyMapMailbox(x,y,color,ordinal,completed,unlocked,target){
+ const group=letteracySvg('g',{class:'map-mailbox'+(unlocked?'':' locked'),role:'button',tabindex:'0','aria-label':ordinal+' World mailbox, '+completed+' of 3 stamps complete'});
+ group.append(
+  letteracySvg('ellipse',{cx:x,cy:y+65,rx:75,ry:27,fill:'#805536',stroke:'#684329','stroke-width':4}),
+  letteracySvg('ellipse',{cx:x,cy:y+57,rx:74,ry:24,fill:'#82c84d',stroke:'#55923e','stroke-width':4}),
+  letteracySvg('path',{d:'M'+(x-5)+' '+(y+48)+' L'+(x-5)+' '+(y+12)+' L'+(x+5)+' '+(y+12)+' L'+(x+5)+' '+(y+48)+' Z',fill:'#87592f',stroke:'#684329','stroke-width':2}),
+  letteracySvg('path',{d:'M'+(x-36)+' '+(y+15)+' L'+(x-36)+' '+(y-28)+' Q'+(x-36)+' '+(y-59)+' '+x+' '+(y-59)+' Q'+(x+36)+' '+(y-59)+' '+(x+36)+' '+(y-28)+' L'+(x+36)+' '+(y+15)+' Z',fill:unlocked?color:'#85858b',stroke:'#583b2a','stroke-width':5}),
+  letteracySvg('path',{d:'M'+(x-22)+' '+(y-17)+' L'+(x-22)+' '+(y-29)+' Q'+(x-22)+' '+(y-47)+' '+x+' '+(y-47)+' Q'+(x+22)+' '+(y-47)+' '+(x+22)+' '+(y-29)+' L'+(x+22)+' '+(y-17)+' Z',fill:'#182c37',stroke:'#583b2a','stroke-width':3}),
+  letteracySvg('rect',{x:x-39,y:y-3,width:78,height:34,rx:7,fill:'#ffe5a9',stroke:'#6f492d','stroke-width':3}),
+  letteracySvg('text',{x:x,y:y+10,'text-anchor':'middle','font-size':13,'font-weight':700,fill:'#51351f'},ordinal+' World'),
+  letteracySvg('text',{x:x,y:y+26,'text-anchor':'middle','font-size':10,'font-weight':700,fill:'#765231'},completed+'/3'),
+  letteracySvg('line',{x1:x+29,y1:y-47,x2:x+29,y2:y-72,stroke:'#5b3b25','stroke-width':4}),
+  letteracySvg('path',{d:'M'+(x+29)+' '+(y-72)+' l25 6 -25 7 Z',fill:unlocked?'#df493c':'#777'}));
+ if(!unlocked)group.append(letteracySvg('path',{d:'M'+(x-8)+' '+(y-29)+' v-5 a8 8 0 0 1 16 0 v5',fill:'none',stroke:'#ffe7ad','stroke-width':4}),letteracySvg('rect',{x:x-11,y:y-30,width:22,height:18,rx:4,fill:'#f0bf55',stroke:'#70482a','stroke-width':3}));
+ const open=()=>unlocked?play(target):toast('Complete the previous world to unlock '+ordinal+' World.');
+ group.addEventListener('click',open);
+ group.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();open()}});
+ return group
+}
+function letteracyMapBoss(x,y,unlocked){
+ const group=letteracySvg('g',{class:'map-boss'+(unlocked?'':' locked'),role:'button',tabindex:'0','aria-label':unlocked?'Final Boss Quest unlocked':'Final Boss Quest locked. Collect all 9 stamps.'});
+ group.append(
+  letteracySvg('ellipse',{cx:x,cy:y+38,rx:100,ry:30,fill:'#554361',stroke:'#3d2c49','stroke-width':5}),
+  letteracySvg('path',{d:'M'+(x-73)+' '+(y+34)+' l-25 -18 13 -24 20 18 Z M'+(x+72)+' '+(y+34)+' l25 -18 -13 -24 -20 18 Z',fill:'#786381',stroke:'#49394f','stroke-width':4}),
+  letteracySvg('path',{d:'M'+(x-54)+' '+(y+28)+' v-65 q0 -42 54 -42 q54 0 54 42 v65 Z',fill:'#765b88',stroke:'#3f304b','stroke-width':7}),
+  letteracySvg('path',{d:'M'+(x-33)+' '+(y+25)+' v-55 q0 -22 33 -22 q33 0 33 22 v55 Z',fill:'#332942',stroke:'#b38b63','stroke-width':4}),
+  letteracySvg('rect',{x:x-33,y:y-4,width:66,height:34,rx:7,fill:'#ffe6b4',stroke:'#6c503e','stroke-width':3}),
+  letteracySvg('text',{x:x,y:y+10,'text-anchor':'middle','font-size':15,'font-weight':700,fill:'#563c31'},'FINAL BOSS'),
+  letteracySvg('path',{d:'M'+(x-28)+' '+(y-82)+' l10 -21 18 12 14 -19 14 19 18 -12 10 21 Z',fill:'#f7c744',stroke:'#7f5528','stroke-width':4}),
+  letteracySvg('circle',{cx:x,cy:y-108,r:5,fill:'#e54f50'}),
+  letteracySvg('circle',{cx:x-18,cy:y-91,r:4,fill:'#e54f50'}),
+  letteracySvg('circle',{cx:x+18,cy:y-91,r:4,fill:'#e54f50'}));
+ if(!unlocked)group.append(letteracySvg('rect',{x:x-12,y:y+3,width:24,height:22,rx:4,fill:'#efc05b',stroke:'#583b2a','stroke-width':3}),letteracySvg('path',{d:'M'+(x-7)+' '+(y+4)+' v-7 a7 7 0 0 1 14 0 v7',fill:'none',stroke:'#ffe6a9','stroke-width':4}),letteracySvg('circle',{cx:x,cy:y+12,r:2.5,fill:'#543824'}));
+ const open=()=>unlocked?play(9):toast('Collect all 9 stamps to unlock the Final Boss Quest.');
+ group.addEventListener('click',open);
+ group.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();open()}});
+ return group
+}
+function letteracyMapStop(level,point){
+ const done=S.done.includes(level),unlocked=level===0||S.done.includes(level-1),active=unlocked&&!done;
+ const color=LC[level]||'#8b5cf6',group=letteracySvg('g',{class:'map-stop '+(done?'done':active?'next':'locked'),role:'button',tabindex:'0','aria-label':'Stamp '+(level+1)+': '+LV[level].n+(done?' completed':unlocked?' ready':' locked')});
+ group.append(letteracySvg('circle',{cx:point[0],cy:point[1],r:done||active?20:17,fill:done?'#f4b334':active?'#fff0c7':'#ead7ad',stroke:done?'#8b552e':active?'#e45139':color,'stroke-width':active?5:3}),letteracySvg('text',{x:point[0],y:point[1]+1},done?'✓':String(level+1)));
+ const open=()=>unlocked?play(level):toast('Earn stamp '+level+' to open this trail stop.');
+ group.addEventListener('click',open);
+ group.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();open()}});
+ return group
+}
+function letteracyMapPostman(point,animateFrom,animateTo){
+ const p=S.postman||LETTERACY_POSTMAN_DEFAULTS,coat={navy:'#245da8',berry:'#bb4554',forest:'#387552',sunshine:'#d8932d',sky:'#38a1bb'},cap={navy:'#16458a',berry:'#9f3044',forest:'#285b42',sunshine:'#bd7620',sky:'#23788e'},skin={warm:'#e6ad83',light:'#f2c5a0',deep:'#89543a'},hair={dark:'#34231f',chestnut:'#704228',golden:'#c79232'},bag={leather:'#795033',canvas:'#b54249',moss:'#54744a'};
+ const x=point[0],y=point[1],g=letteracySvg('g',{class:'map-postman','aria-label':(p.name||S.name)+' travelling the mail trail'});
+ if(animateTo>animateFrom)g.setAttribute('transform','translate(0 0)');
+ else g.setAttribute('transform','translate('+x+' '+y+')');
+ g.append(
+  letteracySvg('ellipse',{cx:0,cy:-2,rx:18,ry:5,fill:'#39623666'}),
+  letteracySvg('path',{d:'M-15 -8 L-13 -39 Q0 -49 13 -39 L16 -8 Z',fill:coat[p.coat]||coat.navy,stroke:'#183f6d','stroke-width':3}),
+  letteracySvg('path',{d:'M-7 -40 L0 -31 7 -40',fill:'#fff1d2',stroke:'#fff1d2','stroke-width':3}),
+  letteracySvg('circle',{cx:0,cy:-55,r:15,fill:skin[p.skin]||skin.warm,stroke:'#754d37','stroke-width':3}),
+  letteracySvg('path',{d:'M-15 -56 Q-19 -73 0 -73 Q17 -73 15 -55 L7 -62 1 -58 -5 -64 Z',fill:hair[p.hair]||hair.dark}),
+  letteracySvg('circle',{cx:-5,cy:-54,r:1.6,fill:'#30231c'}),
+  letteracySvg('circle',{cx:5,cy:-54,r:1.6,fill:'#30231c'}),
+  letteracySvg('path',{d:'M-4 -47 Q0 -44 4 -47',fill:'none',stroke:'#9a4438','stroke-width':2}),
+  p.hat==='none'?null:letteracySvg('path',{d:p.hat==='beret'?'M-17 -68 Q-12 -82 7 -78 Q17 -77 18 -70 L12 -67 Z':'M-18 -69 Q-16 -84 0 -84 Q16 -84 18 -69 L22 -66 Q0 -61 -22 -66 Z',fill:cap[p.cap]||cap.navy,stroke:'#17385c','stroke-width':3}),
+  letteracySvg('rect',{x:-23,y:-31,width:13,height:19,rx:3,fill:bag[p.bag]||bag.leather,stroke:'#563a29','stroke-width':2}),
+  letteracySvg('path',{d:'M-23 -31 Q-17 -40 -10 -31',fill:'none',stroke:'#563a29','stroke-width':2}),
+  letteracySvg('path',{d:'M10 -28 Q20 -24 21 -16',fill:'none',stroke:skin[p.skin]||skin.warm,'stroke-width':5,'stroke-linecap':'round'}),
+  letteracySvg('rect',{x:17,y:-25,width:14,height:11,rx:2,fill:'#fff0cc',stroke:'#9a6840','stroke-width':2,transform:'rotate(-12 17 -25)'}),
+  letteracySvg('text',{x:8,y:-32,'font-size':8,fill:'#ffe7ae'},p.badge||'✉'));
+ if(animateTo>animateFrom){
+  const route=LETTERACY_MAP_STOPS.slice(animateFrom,animateTo+1).map((position,index)=>(index?'L':'M')+position[0]+' '+position[1]).join(' ');
+  g.append(letteracySvg('animateMotion',{path:route,dur:'1.2s',fill:'freeze',calcMode:'paced'}))
+ }
+ return g
+}
 function letteracyWorldMap(){
- const portals=WORLDS.map((world,index)=>{
-  const completed=world.s.filter(i=>S.done.includes(i)).length;
-  const unlocked=index===0||S.done.includes(world.s[0]-1);
-  const next=world.s.find(i=>!S.done.includes(i)&&(i===0||S.done.includes(i-1)));
-  const target=next==null?world.s[2]:next;
-  return h('button',{class:'map-portal',disabled:unlocked?null:'disabled','aria-label':world.n+' world, '+completed+' of 3 stamps',on:{click:()=>{if(unlocked)play(target)}}},
-h('span',{class:'portal-mailbox'},unlocked?['📮','📬','📫'][index]:'🔒'),
-h('span',{class:'portal-label'},['1st','2nd','3rd'][index]+' World'),
-h('small',{class:'portal-progress'},completed+'/3 stamps'))
- });
- const all=S.done.length>=9;
- portals.push(h('button',{class:'map-portal final',disabled:all?null:'disabled','aria-label':'Final boss quest',on:{click:()=>all?play(9):toast('Collect all 9 stamps to unlock the Final Boss Quest.')}},h('span',{class:'portal-mailbox'},all?'👑':'🔒'),h('span',{class:'portal-label'},'Final Boss'),h('small',{class:'portal-progress'},all?'Master Postmaster Seal':'Collect 9 stamps')));
+ let progress=0;while(progress<9&&S.done.includes(progress))progress++;
+ const hadMapStep=Number.isInteger(S.mapPostmanStep),oldStep=hadMapStep?Math.max(0,Math.min(9,S.mapPostmanStep)):progress;
+ if(!hadMapStep||oldStep!==progress){S.mapPostmanStep=progress;save()}
+ const all9=progress===9,points=LETTERACY_MAP_STOPS,svg=letteracySvg('svg',{class:'map-svg',viewBox:'0 0 900 650',role:'group','aria-label':'Illustrated road map. Your postman advances one stop for each stamp you earn.'});
+ svg.append(
+  letteracySvg('defs',{},
+letteracySvg('linearGradient',{id:'trailSky',x1:'0',y1:'0',x2:'0',y2:'1'},letteracySvg('stop',{offset:'0%','stop-color':'#75c3f4'}),letteracySvg('stop',{offset:'100%','stop-color':'#c6ebff'}))),
+  letteracySvg('rect',{width:900,height:650,fill:'url(#trailSky)'}),
+  letteracySvg('circle',{cx:94,cy:70,r:32,fill:'#ffe987',stroke:'#f5ba52','stroke-width':4}),
+  letteracySvg('path',{d:'M0 176 Q140 110 275 167 T560 154 T900 140 L900 650 0 650 Z',fill:'#b7dc77'}),
+  letteracySvg('path',{d:'M0 250 Q130 200 245 245 T510 232 T900 220 L900 650 0 650 Z',fill:'#c8e889'}),
+  letteracySvg('path',{d:'M0 505 C78 450 100 526 176 541 S302 551 381 526 S509 526 578 566 S737 629 900 572',fill:'none',stroke:'#438eb6','stroke-width':92,'stroke-linecap':'round'}),
+  letteracySvg('path',{d:'M0 505 C78 450 100 526 176 541 S302 551 381 526 S509 526 578 566 S737 629 900 572',fill:'none',stroke:'#55bde7','stroke-width':78,'stroke-linecap':'round'}),
+  letteracySvg('path',{d:'M30 498 Q100 480 155 528',fill:'none',stroke:'#b9ebf6','stroke-width':6,'stroke-linecap':'round'}),
+  letteracySvg('path',{d:'M550 554 Q660 592 756 605',fill:'none',stroke:'#b9ebf6','stroke-width':5,'stroke-linecap':'round'}),
+  letteracySvg('path',{d:'M62 481 L154 525 M59 495 L145 538 M70 468 L164 512',fill:'none',stroke:'#68482e','stroke-width':9,'stroke-linecap':'round'}),
+  letteracySvg('path',{d:'M64 477 L155 520',fill:'none',stroke:'#dfaa63','stroke-width':5,'stroke-linecap':'round'}),
+  letteracySvg('path',{d:'M60 482 L154 526 M61 496 L148 539',fill:'none',stroke:'#714c2e','stroke-width':4}),
+  letteracySvg('path',{d:'M43 477 L164 477 M51 465 L171 465',fill:'none',stroke:'#6b492b','stroke-width':7,'stroke-linecap':'round'}),
+  letteracySvg('path',{d:'M54 459 L168 459',fill:'none',stroke:'#e9bf79','stroke-width':3}),
+  letteracySvg('path',{d:'M0 565 Q130 545 236 580 T450 582',fill:'none',stroke:'#d6ec9a','stroke-width':12,'stroke-linecap':'round'}),
+  letteracySvg('path',{d:'M175 315 L270 342 L350 345 L432 307 L520 280 L612 302 L586 380 L505 428 L402 472 L758 526',fill:'none',stroke:'#8c603c','stroke-width':38,'stroke-linecap':'round','stroke-linejoin':'round'}),
+  letteracySvg('path',{d:'M175 315 L270 342 L350 345 L432 307 L520 280 L612 302 L586 380 L505 428 L402 472 L758 526',fill:'none',stroke:'#f1cf8e','stroke-width':29,'stroke-linecap':'round','stroke-linejoin':'round'}),
+  letteracySvg('path',{d:'M175 315 L270 342 L350 345 L432 307 L520 280 L612 302 L586 380 L505 428 L402 472 L758 526',fill:'none',stroke:'#fff0ca','stroke-width':5,'stroke-dasharray':'2 23','stroke-linecap':'round'}));
+ const house=letteracySvg('g',{transform:'translate(62 222)'});
+ house.append(letteracySvg('rect',{x:0,y:0,width:82,height:67,rx:4,fill:'#ffe6b2',stroke:'#855733','stroke-width':5}),letteracySvg('path',{d:'M-10 5 L40 -34 93 5 Z',fill:'#c65b45',stroke:'#78462d','stroke-width':5}),letteracySvg('rect',{x:13,y:26,width:22,height:24,fill:'#87c8df',stroke:'#855733','stroke-width':3}),letteracySvg('rect',{x:51,y:34,width:20,height:33,rx:3,fill:'#895c3a',stroke:'#654326','stroke-width':3}),letteracySvg('text',{x:42,y:20,'text-anchor':'middle','font-size':11,'font-weight':700,fill:'#65472d'},'POST'));
+ const castle=letteracySvg('g',{transform:'translate(785 78)'});
+ castle.append(letteracySvg('rect',{x:-59,y:24,width:118,height:105,rx:8,fill:'#f4e3c5',stroke:'#72563f','stroke-width':6}),letteracySvg('path',{d:'M-76 25 L-76 -8  -48 -8 -48 25 M-15 25 L-15 -39 15 -39 15 25 M48 25 L48 -7 76 -7 76 25',fill:'#e9d8bd',stroke:'#72563f','stroke-width':6}),letteracySvg('path',{d:'M-83 -7 L-62 -40 -41 -7 M-24 -38 L0 -78 24 -38 M41 -7 L62 -40 83 -7',fill:'#a84445',stroke:'#633d31','stroke-width':5}),letteracySvg('path',{d:'M-12 129 V89 Q0 70 12 89 V129',fill:'#526879',stroke:'#72563f','stroke-width':4}),letteracySvg('path',{d:'M0 -79 V-103',stroke:'#63462d','stroke-width':4}),letteracySvg('path',{d:'M0 -103 L28 -96 0 -88 Z',fill:'#db5144'}));
+ svg.append(letteracyMapTree(44,375,.82),letteracyMapTree(292,222,.78),letteracyMapTree(400,237,.72),letteracyMapTree(490,205,.88),letteracyMapTree(725,366,.83),letteracyMapTree(265,458,.68),letteracyMapTree(536,500,.7),letteracyMapTree(700,161,.73),letteracyMapTree(112,427,.62),letteracyMapTree(835,318,.73),letteracyMapTree(475,540,.58),house,castle);
+ [[210,215],[250,232],[468,248],[560,215],[710,282],[705,440],[300,410],[325,520],[90,362],[817,408]].forEach(([x,y],i)=>svg.append(letteracySvg('text',{x,y,'font-size':i%3===0?19:15,'text-anchor':'middle'},i%2?'🌼':'🌸')));
+ svg.append(
+  letteracyMapMailbox(164,245,'#d94c43','1st',WORLDS[0].s.filter(i=>S.done.includes(i)).length,true,(()=>{const w=WORLDS[0],n=w.s.find(i=>!S.done.includes(i));return n==null?w.s[2]:n})()),
+  letteracyMapMailbox(652,234,'#347fc6','2nd',WORLDS[1].s.filter(i=>S.done.includes(i)).length,S.done.includes(2),(()=>{const w=WORLDS[1],n=w.s.find(i=>!S.done.includes(i));return n==null?w.s[2]:n})()),
+  letteracyMapMailbox(365,422,'#4e9a4f','3rd',WORLDS[2].s.filter(i=>S.done.includes(i)).length,S.done.includes(5),(()=>{const w=WORLDS[2],n=w.s.find(i=>!S.done.includes(i));return n==null?w.s[2]:n})()),
+  letteracyMapBoss(775,481,all9));
+ points.slice(0,9).forEach((point,index)=>svg.append(letteracyMapStop(index,point)));
+ svg.append(letteracyMapPostman(points[progress],oldStep,progress));
  return h('section',{class:'map-scene','aria-label':'World quest map'},
-  h('div',{class:'map-head'},h('span',{},'🌤️'),h('strong',{},'THE MAIL TRAIL'),h('span',{},S.done.length+'/9 stamps')),
-  h('div',{class:'map-portals'},...portals))
+  h('div',{class:'map-head'},h('span',{},'✉️'),h('strong',{},'THE MAIL TRAIL'),h('span',{},S.done.length+'/9 stamps')),
+  svg,
+  h('div',{class:'map-summary'},h('span',{},'📍 '+(progress<9?'Next stop: Stamp '+(progress+1)+' · '+LV[progress].n:'All stamps delivered!')),'',h('small',{},(S.postman.name||S.name)+' · Complete a level to travel onward')))
 }
 function letteracyChoiceGroup(key,title,choices){
  return h('section',{class:'design-group'},h('h3',{},title),h('div',{class:'design-choices'},...choices.map(option=>{
