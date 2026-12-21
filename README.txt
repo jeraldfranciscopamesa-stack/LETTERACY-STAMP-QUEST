@@ -26,6 +26,10 @@ AI services need an internet connection; the local game and coach do not.
 The postman designer and its outfits work offline. Uniform, hat, face, bag,
 badge, and postman name choices are saved with the player's local progress.
 
+After the first sign-in, a postman-led walkthrough introduces the map, stamp
+quests, ink, hints, shop, and final quest. Use the `?` button to replay it. The
+mascot artwork is bundled with the game for offline use.
+
 The quest hub includes a tall, scrollable anime-inspired world map with shaded
 terrain, a winding road, world mailboxes, and the Final Boss castle. The
 postman advances to the next checkpoint when a new stamp is earned. Stops

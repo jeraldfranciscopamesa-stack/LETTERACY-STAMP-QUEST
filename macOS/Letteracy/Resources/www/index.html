@@ -112,11 +112,35 @@ body{background:linear-gradient(180deg,#dff3ff 0,#eaf6ff 34%,#d8edaa 100%) fixed
 .opt:active{box-shadow:0 1px 0 #a96d3c}
 .login-screen{max-width:560px;padding-top:20px}
 .brand-banner{display:flex;align-items:center;gap:14px;padding:12px 16px;margin:12px 0 18px;border:4px solid #5f381f;border-radius:20px;background:linear-gradient(115deg,#70452a,#a9693b);box-shadow:0 7px 0 #58351f;color:#fff2d6}
-.brand-mark{width:76px;height:76px;flex:none;overflow:hidden;border:4px solid #ffe6b4;border-radius:50%;background:#75b9ed;box-shadow:0 3px 0 #59381f}
-.brand-mark img{width:100%;height:100%;display:block;object-fit:cover;transform:scale(1.13)}
+.brand-mark{width:76px;height:76px;flex:none;overflow:hidden;border:4px solid #ffe6b4;border-radius:20px;background:#243451;box-shadow:0 3px 0 #59381f}
+.brand-mark img{width:100%;height:100%;display:block;object-fit:contain;padding:2px}
 .brand-title{font:700 clamp(1.25rem,5vw,2rem)/1.05 Fredoka,Karla,sans-serif;text-shadow:0 2px 0 #4e2d1b}
 .brand-subtitle{margin-top:5px;font-weight:700;letter-spacing:.08em;font-size:.73rem;color:#ffe8b7}
 .brand-banner button{margin-left:auto;flex:none;background:#ffe4a8;color:#633e22;border:2px solid #d3974f;box-shadow:0 3px 0 #6a4022}
+.tutorial-screen{max-width:940px;padding-top:10px}
+.tutorial-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.tutorial-kicker{margin:0;color:#8a603e;font-size:.78rem;font-weight:800;letter-spacing:.16em}
+.tutorial-heading h1{margin:.05em 0 .25em;color:#70452a;background:none;-webkit-text-fill-color:currentColor}
+.tutorial-count{flex:none;padding:7px 12px;border:2px solid #d7b584;border-radius:18px;background:#fff3d8;color:#70452a;font-weight:800}
+.tutorial-progress{height:10px;display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:6px 0 16px}
+.tutorial-progress i{display:block;border-radius:8px;background:#d7c6a9}
+.tutorial-progress i.on{background:linear-gradient(90deg,#287ac1,#f29a3d);box-shadow:0 2px 0 #a96d3c}
+.tutorial-stage{position:relative;display:grid;grid-template-columns:minmax(220px,.9fr) 1.1fr;align-items:center;gap:22px;min-height:390px;padding:22px;border:4px solid #79502f;border-radius:28px;background:radial-gradient(ellipse at 18% 82%,#91c962 0 20%,transparent 48%),linear-gradient(145deg,#8bd2f5,#dff4ff 48%,#ffe4b2);box-shadow:0 8px 0 #56351f,0 16px 30px #49351f33;overflow:hidden}
+.tutorial-portrait{position:relative;display:grid;place-items:center;min-height:320px}
+.tutorial-portrait:before{content:'';position:absolute;width:min(90%,310px);aspect-ratio:1;border:3px solid #fff4d8;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff5d9,#efb764 65%,#c47a3d);box-shadow:0 8px 0 #986039,0 14px 28px #60411e44}
+.tutorial-portrait img{position:relative;width:min(100%,330px);height:auto;object-fit:contain;filter:drop-shadow(0 10px 12px #3c332b55);animation:courierFloat 3s ease-in-out infinite}
+.tutorial-caption{position:absolute;bottom:2px;padding:5px 12px;border:2px solid #70452a;border-radius:20px;background:#fff1ce;color:#70452a;font-weight:800;box-shadow:0 3px 0 #9c683f}
+.tutorial-bubble{position:relative;padding:22px;border:3px solid #70452a;border-radius:24px;background:#fff7e6;color:#573a27;box-shadow:0 8px 0 #9c683f}
+.tutorial-bubble:before{content:'';position:absolute;left:-15px;top:44px;width:24px;height:24px;transform:rotate(45deg);border-left:3px solid #70452a;border-bottom:3px solid #70452a;background:#fff7e6}
+.tutorial-speaker{position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px;color:#8a603e;font-size:.75rem;font-weight:800;letter-spacing:.1em}
+.tutorial-bubble h2{position:relative;margin:12px 0 8px;color:#70452a;font:700 clamp(1.35rem,4vw,2rem)/1.1 Fredoka,Karla,sans-serif}
+.tutorial-bubble p{position:relative;margin:0;font-size:1.08rem;line-height:1.55}
+.tutorial-tip{position:relative;margin-top:14px;padding:9px 12px;border-left:4px solid #e19a40;border-radius:8px;background:#ffedc8;font-size:.91rem;font-weight:700}
+.tutorial-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:20px}
+.tutorial-actions .tutorial-skip{border:0;background:transparent;box-shadow:none;color:#79502f;text-decoration:underline}
+.tutorial-actions .tutorial-back{background:#fff3d8;color:#70452a}
+@keyframes courierFloat{50%{transform:translateY(-7px)}}
+@media(max-width:640px){.tutorial-heading h1{font-size:2rem}.tutorial-stage{grid-template-columns:1fr;gap:10px;min-height:0;padding:14px}.tutorial-portrait{min-height:220px}.tutorial-portrait:before{width:min(68vw,220px)}.tutorial-portrait img{width:min(70vw,235px)}.tutorial-caption{bottom:0}.tutorial-bubble{padding:18px}.tutorial-bubble:before{left:50%;top:-15px;transform:rotate(135deg);margin-left:-12px}.tutorial-actions button{padding:8px 10px}}
 .home-screen{max-width:920px}
 .home-screen .brand-banner{margin-top:6px}
 .home-screen .top{background:linear-gradient(115deg,#71452a,#a96d3c)}
@@ -257,7 +281,14 @@ function timer(box,sec,onEnd){clearInterval(TMR);const bar=h('div',{class:'tmr'}
 const WORLDS=[{n:'Structure',e:'🏗️',c:'#ff4d6d',d:'Build the frame of a formal letter.',s:[0,1,2]},{n:'Content',e:'💬',c:'#10b981',d:'Say what you mean, kindly and honestly.',s:[3,4,5]},{n:'Mechanics',e:'⚙️',c:'#3b82f6',d:'Polish your words and your grammar.',s:[6,7,8]}],LC=[...WORLDS.flatMap(W=>W.s.map(()=>W.c)),'#8b5cf6'];
 const RK=[[0,'Mail Clerk'],[60,'Sorter'],[140,'Courier'],[260,'Postmaster'],[400,'Letter Laureate']],rank=x=>RK.filter(r=>x>=r[0]).pop()[1];
 const CODE='LETTERACY@CBSUA';
-const HOW=['The quest map has 3 worlds: Structure, Content, and Mechanics. Each world has 3 stamp quests, so there are 9 stamps in all.','Each stamp quest has 5 questions. Get 3 of 5 right to earn the APPROVED stamp and unlock the next quest. Stars show how well you did: 3 right is 1 star, 4 is 2, and 5 is 3.','Every question has a timer. Answer in the first half of the time for bonus XP. When time runs out, it counts as a wrong answer.','Stuck? A hint removes two wrong answers. Free hints go first, then hints cost coins. The price starts low and doubles each time you buy one in a quest, and later stamps cost more.','You have 10 ink every day. Each wrong answer uses 1 ink. No ink means no playing until tomorrow, unless you buy a refill.','Earn XP and coins for right answers. Clear a world to win bonus coins. Spend coins in the shop on themes, fonts, avatars, pens, paper, music, hints and ink.','Collect all 9 stamps to unlock the Final Boss Quest: the Master Postmaster Seal.','In the boss quest, you write a full formal Letter of Inquiry. A checklist with the 9 stamp rules ticks as you write. Press Send when every rule is ticked. A letter sent too early costs 1 ink.','You finish the game when Ms. Reyes answers your letter and gives you the Master Postmaster Seal.'];
+const GUIDE=[
+ {title:'Hey there, new courier!',text:'I’m your postman guide. I’ll show you how LETTERACY works, then we can hit the road together.',tip:'You can move through the guide at your own pace.'},
+ {title:'Follow the mail trail',text:'Scroll the world map to explore three worlds: Structure, Content, and Mechanics. Each has three stamp quests, and I travel along the road as you earn stamps.',tip:'Quests unlock in order, so follow the next glowing stop.'},
+ {title:'Earn your stamps',text:'Each stamp quest has five questions. Get at least three right to earn its stamp and unlock the next quest. More correct answers earn more stars.',tip:'Your progress is saved on this device.'},
+ {title:'Mind the clock and ink',text:'Answer before the timer runs out. Quick correct answers can earn bonus XP, while a wrong answer uses one ink. Your ink refills daily, and you can buy a refill in the shop.',tip:'If you are stuck, a hint removes two wrong choices. Free hints are used before coin hints.'},
+ {title:'Make the game yours',text:'Earn XP and coins as you play. Visit the shop for themes, fonts, avatars, pens, paper, music, hints, and ink. You can also design your postman’s look.',tip:'Your settings and game progress stay saved on this device.'},
+ {title:'The final delivery',text:'Collect all nine stamps to unlock the Final Boss Quest. Write a complete Letter of Inquiry that follows the stamp rules, then send it to Ms. Reyes to earn the Master Postmaster Seal.',tip:'Ready? Let’s start your first delivery!'}
+];
 const TERMS=['I will play fairly: no sharing answers during a quest and no using someone else’s account.','I understand that my pen name, avatar, XP and scores are shown to my classmates on the leaderboard, and my real name is shown to my teacher on the class dashboard.','I will be kind and respectful: no bad names and no bullying in the game.','I understand that I get 10 ink a day, and that rewards and rules of the game may change.','I allow the game to keep my progress on this device and in the class record.','I understand that emails I send to my teacher are saved in the class record, and that my teacher can read them and reply.'];
 const PARTS=['heading','inside address','salutation','body','complimentary close','signature'];
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -266,7 +297,7 @@ let ML=[],TL=[],OP=new Set(),TD=0,TMR=null,AIM=null,CH=[],CQ=null,H=null,smp=nul
 const app=document.getElementById('app');
 let MEM=null;const U=()=>{if(!MEM){try{MEM=JSON.parse(localStorage.getItem('ltr_u'))||{}}catch{MEM={}}}return MEM};const setU=u=>{MEM=u;try{localStorage.setItem('ltr_u',JSON.stringify(u))}catch{}};
 const hash=async t=>{try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('ltr:'+t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch{return btoa(unescape(encodeURIComponent('ltr:'+t)))}};
-const enter=k=>{CUR=k;try{localStorage.setItem('ltr_cur',k)}catch{}S=fixS(U()[k].S);applyEq();go(!S.ok?'how':S.role==='teacher'?'teacher':'hub')};
+const enter=k=>{CUR=k;try{localStorage.setItem('ltr_cur',k)}catch{}S=fixS(U()[k].S);applyEq();go(!S.ok||!S.tutorialSeen?'how':S.role==='teacher'?'teacher':'hub')};
 const use=async n=>{try{return await window.claude.use(n)}catch{return null}};
 const getV=s=>{const i=SHOP.find(x=>x.id===((S&&S.eq)||DEF)[s]);return i?i.v:''};
 function fixS(s){if(!s.v2){const old=(s.done&&s.done.length)||s.fin;s.v2=1;s.done=[];s.best={};s.fin=false;s.draft={};if(old)setTimeout(()=>toast('New 3-world quest! Your coins and XP are kept. Your stamps start fresh.'),900)}s.eq=Object.assign({},DEF,s.eq);s.own=[...new Set([...(s.own||[]),...SHOP.filter(i=>!i.p&&SL[i.c]).map(i=>i.id)])];s.best=s.best||{};s.done=s.done||[];s.hints=s.hints??1;s.coins=s.coins||0;s.xp=s.xp||0;s.ink=s.ink??10;s.draft=s.draft||{};
@@ -315,7 +346,28 @@ V.login=w=>{const up=mode==='up',nm=h('input',{type:'text',placeholder:'Name'}),
   if(LR==='teacher'&&cd.value.trim().toUpperCase()!==CODE)return toast('Wrong teacher code');
   u[k]={h:await hash(pw.value),S:fixS({name:pn.value.trim().slice(0,16),real:nm.value.trim().slice(0,30),role:LR,hints:1})};setU(u);enter(k)}}},up?'Create my account':'Log in');
  w.append(h('h1',{},'LETTERACY'),h('p',{class:'mut'},'Write the letter. Earn the stamp.'),h('div',{class:'card'},h('div',{class:'row'},tab('in','Log in'),tab('up','Sign up')),r,nm,up&&pn,pw,cd,h('p',{},go1),h('p',{class:'mut'},'Accounts are saved on this device. To install the app: tap “Install app” when it appears, or on iPhone tap Share, then Add to Home Screen.')))};
-V.how=w=>{w.append(h('h1',{},'How to play'),h('div',{class:'card'},h('ol',{},...HOW.map(t=>h('li',{},t)))),S.ok?h('button',{class:'p',on:{click:back}},'Got it'):h('div',{class:'row'},h('button',{on:{click:()=>signout()}},'← Back'),h('button',{class:'p',on:{click:()=>go('terms')}},'Next: terms and conditions')))};
+V.how=w=>{
+ w.classList.add('tutorial-screen');
+ let step=0;
+ const finish=()=>{if(!S){go('login');return}S.tutorialSeen=true;save();if(!S.ok)go('terms');else back()};
+ const paint=()=>{
+  const item=GUIDE[step],last=step===GUIDE.length-1;
+  const portrait=h('div',{class:'tutorial-portrait'},h('img',{src:'postman-mascot.png',alt:'Your postman guide'}),h('span',{class:'tutorial-caption'},'Your friendly mail guide'));
+  const bubble=h('section',{class:'tutorial-bubble','aria-live':'polite'},h('div',{class:'tutorial-speaker'},h('span',{},'📮 POSTMAN GUIDE'),h('span',{},(step+1)+' / '+GUIDE.length)),h('h2',{},item.title),h('p',{},item.text),h('div',{class:'tutorial-tip'},item.tip));
+  const progress=h('div',{class:'tutorial-progress','aria-label':'Walkthrough progress'},...GUIDE.map((_,i)=>h('i',{class:i<=step?'on':''})));
+  const actions=h('div',{class:'tutorial-actions'},
+   step?h('button',{class:'tutorial-back',on:{click:()=>{step--;paint()}}},'← Back'):h('span',{}),
+   last?h('span',{}):h('button',{class:'tutorial-skip',on:{click:finish}},'Skip intro'),
+   h('button',{class:'p',on:{click:()=>{if(last)finish();else{step++;paint()}}}},last?'Let’s deliver!':'Next →'));
+  w.replaceChildren(
+   h('div',{class:'tutorial-heading'},h('div',{},h('p',{class:'tutorial-kicker'},'A LETTERACY FIELD GUIDE'),h('h1',{},'Meet your postman')),h('span',{class:'tutorial-count'},'STEP '+(step+1)+' OF '+GUIDE.length)),
+   progress,
+   h('div',{class:'tutorial-stage'},portrait,bubble),
+   actions
+  )
+ };
+ paint()
+};
 V.terms=w=>{const ks=TERMS.map(()=>h('input',{type:'checkbox'})),b=h('button',{class:'p',disabled:'',on:{click:()=>{S.ok=true;save();go(S.role==='teacher'?'teacher':'hub')}}},'Enter the game');
  ks.forEach(k=>k.addEventListener('change',()=>{b.disabled=!ks.every(x=>x.checked)}));
  w.append(h('h1',{},'Terms and conditions'),h('p',{class:'mut'},'Tick every box to enter. If you do not accept all of them, you cannot play.'),h('div',{class:'card'},...TERMS.map((t,i)=>h('label',{class:'tm'},ks[i],t))),h('div',{class:'row'},h('button',{on:{click:()=>go('how')}},'← Back'),b,h('button',{on:{click:()=>signout('You must accept all the terms to enter.')}},'I do not accept')))};
@@ -602,7 +654,7 @@ p.hat==='none'?null:h('div',{class:'portrait-hat '+(p.hat==='beret'?'beret':'')}
 }
 function letteracyBrandBanner(withAction){
  return h('div',{class:'brand-banner'},
-  h('div',{class:'brand-mark'},h('img',{src:'postman-mascot.jpg',alt:'LETTERACY postman mascot'})),
+  h('div',{class:'brand-mark'},h('img',{src:'postman-mascot.png',alt:'LETTERACY postman mascot'})),
   h('div',{},h('div',{class:'brand-title'},'LETTERACY'),h('div',{class:'brand-subtitle'},'STAMP QUEST · THE POSTMASTER ADVENTURE')),
   withAction?h('button',{on:{click:()=>go('design')}},'✏️ Design postman'):null)
 }
