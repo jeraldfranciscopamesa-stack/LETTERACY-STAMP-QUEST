@@ -34,3 +34,10 @@ The quest hub includes a tall, scrollable anime-inspired world map with shaded
 terrain, a winding road, world mailboxes, and the Final Boss castle. The
 postman advances to the next checkpoint when a new stamp is earned. Stops
 unlock in order, and the Final Boss opens after all nine stamps are collected.
+
+The `windows` folder contains a portable x64 Windows app built with Electron.
+Its EXE includes its own Chromium engine and a landscape-first interface; it
+does not depend on WebView2 or a separately installed browser. Run the "Build
+Windows app" GitHub Actions workflow and download the LETTERACY-Windows
+artifact to get the EXE. The portable app is unsigned, so SmartScreen may show
+a first-run warning.

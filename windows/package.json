@@ -1,0 +1,38 @@
+{
+  "name": "letteracy-windows",
+  "version": "1.0.0",
+  "private": true,
+  "description": "LETTERACY desktop app for Windows with bundled Chromium",
+  "main": "main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "dist:win": "electron-builder --win portable --x64"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "org.letteracy.windows",
+    "productName": "LETTERACY",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.cjs",
+      "assets/www/**/*"
+    ],
+    "asar": true,
+    "artifactName": "LETTERACY-Windows-Portable-${version}-${arch}.${ext}",
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        {
+          "target": "portable",
+          "arch": ["x64"]
+        }
+      ]
+    }
+  }
+}
